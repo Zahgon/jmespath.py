@@ -31,10 +31,7 @@ class ParseError(JMESPathError):
 @with_str_method
 class IncompleteExpressionError(ParseError):
     def set_expression(self, expression):
-        self.expression = expression
-        self.lex_position = len(expression)
-        self.token_type = None
-        self.token_value = None
+        pass
 
     def __str__(self):
         # self.lex_position +1 to account for the starting double quote char.
@@ -79,10 +76,7 @@ class ArityError(ParseError):
                     self.actual_arity))
 
     def _pluralize(self, word, count):
-        if count == 1:
-            return word
-        else:
-            return word + 's'
+        pass
 
 
 @with_str_method
